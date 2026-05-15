@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><title>Kirish</title>
+<style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 60px auto; padding: 20px; }
+    input { display: block; width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button { background: #2ecc71; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
+</style>
+</head>
+<body>
+    <h2>Kirish</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Kirish</button>
+    </form>
+    <br>
+    <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Bosh sahifa</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; }
+        .group-box { padding: 10px 16px; border-radius: 6px; margin: 6px 0; background: #f0f4ff; border-left: 4px solid #3498db; }
+        .manager-panel { display: inline-block; margin-top: 16px; padding: 10px 20px; background: #e74c3c; color: white; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        .no-group { color: #999; }
+    </style>
+</head>
+<body>
+    <h2>Salom, {{ user.username }}!</h2>
+
+    <!-- Role -->
+    {% if user.role == 'admin' %}
+        <p>Siz adminsiz</p>
+    {% elif user.role == 'teacher' %}
+        <p>Siz o'qituvchisiz</p>
+    {% else %}
+        <p>Siz o'quvchisiz</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- Grouplar -->
+    <h3>Grouplar:</h3>
+    {% if user_groups %}
+        {% for group in user_groups %}
+            <div class="group-box">{{ group }}</div>
+        {% endfor %}
+    {% else %}
+        <p class="no-group">Hech qanday groupga tegishli emas</p>
+    {% endif %}
+
+    <!-- Managers uchun link -->
+    {% if is_manager %}
+        <a href="#" class="manager-panel">Manager panel</a>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'logout' %}">Chiqish</a>
+</body>
+</html>
